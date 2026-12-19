@@ -1,0 +1,8 @@
+split,contrast,volumes,slices,coils_min,coils_max
+test_id,AXT1POST,3,46,4,20
+test_id,AXT2,3,48,4,20
+test_shift,AXFLAIR,6,96,4,20
+train,AXT1POST,15,238,4,20
+train,AXT2,15,240,4,20
+val,AXT1POST,4,64,4,20
+val,AXT2,4,62,16,20

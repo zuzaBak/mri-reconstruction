@@ -1,0 +1,2 @@
+method,R,mask,split,file,contrast,nmse,psnr,ssim,recon_seconds,prep_seconds,slices,zs_epochs_run,zs_fit_seconds
+zs,4,equispaced,test_id,file_brain_AXT2_207_2070422.h5,AXT2,0.015092465872871573,32.836776501244394,0.7911144062028318,230.94613804499386,145.19615421901108,12,100,143.10286922499654

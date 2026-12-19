@@ -1,0 +1,3 @@
+method,R,mask,split,file,contrast,nmse,psnr,ssim,recon_seconds,prep_seconds,slices
+ckpt:runs/supervisedL_R8/best.pt,8,equispaced,test_shift,file_brain_AXFLAIR_209_6001397.h5,AXFLAIR,0.07066836526142291,26.615127274887023,0.579865952032698,34.92447238089517,28.69375818828121,12
+ckpt:runs/ssduL_R8/best.pt,8,equispaced,test_shift,file_brain_AXFLAIR_209_6001397.h5,AXFLAIR,0.0944888293163119,25.353573043210123,0.43499221307124136,24.76395054673776,28.69375818828121,12

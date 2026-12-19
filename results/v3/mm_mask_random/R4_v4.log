@@ -1,0 +1,1 @@
+{'method': 'ckpt:runs/ssdu_mm4_R4/best.pt', 'R': 4, 'mask': 'random', 'split': 'test_id', 'file': 'file_brain_AXT2_207_2070422.h5', 'contrast': 'AXT2', 'nmse': 0.027827384994271478, 'psnr': 30.19256791829592, 'ssim': 0.5530440172087291, 'recon_seconds': 6.6994334403425455, 'prep_seconds': 5.841592043172568, 'slices': 12}

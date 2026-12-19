@@ -1,0 +1,1 @@
+{'method': 'ckpt:runs/ssdu_mm4_R8/best.pt', 'R': 8, 'mask': 'equispaced', 'split': 'test_shift', 'file': 'file_brain_AXFLAIR_201_6003008.h5', 'contrast': 'AXFLAIR', 'nmse': 0.03257316554746034, 'psnr': 28.76110429838097, 'ssim': 0.45303899020234933, 'recon_seconds': 5.94126376695931, 'prep_seconds': 18.97479448793456, 'slices': 12}

@@ -1,0 +1,2 @@
+method,R,mask,split,file,contrast,nmse,psnr,ssim,recon_seconds,prep_seconds,slices
+ckpt:runs/ssdu_mm4_R4/best.pt,4,gaussian,test_id,file_brain_AXT1POST_205_2050159.h5,AXT1POST,0.018381078767538944,31.56848732026655,0.6442498690388724,4.665834543295205,18.76311003929004,10

@@ -1,0 +1,1 @@
+{'method': 'zs', 'R': 8, 'mask': 'equispaced', 'split': 'test_id', 'file': 'file_brain_AXT1POST_205_2050159.h5', 'contrast': 'AXT1POST', 'nmse': 0.020244309097217174, 'psnr': 31.533582873472753, 'ssim': 0.8230830135199897, 'recon_seconds': 243.95805427699815, 'prep_seconds': 268.0970362620137, 'slices': 10, 'zs_epochs_run': 100, 'zs_fit_seconds': 186.88224830999388}

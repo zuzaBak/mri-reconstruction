@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+# fastMRI-derived arrays (dataset is not redistributable) and bulky slide assets
+presentation/data/
+presentation/out_dark/
+presentation/*.bak*
+*.bak_*
+# resumable training states (best.pt is kept: ~0.5 MB each)
+runs/**/last.pt
+# superseded logs / raw data
+PROGRESS.md.before_*
+*.npz
+*.h5
+*.tar.xz

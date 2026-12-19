@@ -1,0 +1,2 @@
+method,R,mask,split,file,contrast,nmse,psnr,ssim,recon_seconds,prep_seconds,slices
+ckpt:runs/ssdu_mm4_R4/best.pt,4,equispaced,test_shift,file_brain_AXFLAIR_202_6000531.h5,AXFLAIR,0.06565460908211321,26.323392774884645,0.5269474387409974,5.417973108123988,19.932882105000317,12

@@ -1,0 +1,3 @@
+method,R,mask,split,file,contrast,nmse,psnr,ssim,recon_seconds,prep_seconds,slices
+ckpt:runs/supervisedL_R4/best.pt,4,equispaced,test_id,file_brain_AXT2_205_2050244.h5,AXT2,0.018090615252289777,32.53866504849598,0.8610540532106085,22.230817473959178,25.897556870244443,12
+ckpt:runs/ssduL_R4/best.pt,4,equispaced,test_id,file_brain_AXT2_205_2050244.h5,AXT2,0.0423031046014078,28.84947600910948,0.5979518611243685,20.075775873847306,25.897556870244443,12
