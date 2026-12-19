@@ -73,6 +73,17 @@ Let Omega be the set of acquired k-space samples of a scan.
 2. **SSDU** [5]. At every iteration Omega is split at random into Theta (input and data consistency, 60%) and Lambda (held-out loss set, rho = 0.4; the 5x5 k-space centre is never held out). The network sees only y on Theta; the loss is a normalised L1 + L2 distance between A x_hat and y **on Lambda only**: no reference image is ever used for training or for model selection (validation uses a reference-free held-out k-space loss with fixed splits). Same optimiser and schedule. A multi-mask variant with 4 splits per slice [7] was also trained (20 epochs only).
 3. **Zero-shot (ZS-SSL)** [6]. For ONE test volume: 20% of Omega is set aside as a validation set Gamma; K = 10 random (Theta_k, Lambda_k) pairs (rho = 0.4) are drawn from the rest; a **fresh randomly initialised copy of the backbone** is trained on these pairs (Adam, lr 1e-3, at most 100 epochs) and training stops when the loss on Gamma has not improved for 20 epochs (best weights restored). One fit per volume (all slices of the volume together), not per slice. The fully sampled image is used only to report dB, never for training or stopping.
 
+
+**Optional Table (training losses; fits in about 8 lines in a single column, include if space allows, otherwise keep the sentences above).**
+
+| Method | Loss | Computed on | Reference needed |
+|---|---|---|---|
+| Supervised | L1 + (1 − SSIM) between \|x_hat\| and the fully sampled image (SSIM window 7) | magnitude images | yes |
+| SSDU | ‖A x_hat − y‖₂/‖y‖₂ + ‖A x_hat − y‖₁/‖y‖₁ restricted to Lambda (non-squared norms) | held-out measured k-space | no |
+| SSDU multi-mask | the SSDU loss averaged over 4 splits | held-out measured k-space | no |
+| Zero-shot | the SSDU loss averaged over K = 10 splits of one scan; early stop on the same loss over Gamma | held-out measured k-space of that scan | no |
+| CS | 0.5‖A x − y‖² + lambda‖Psi x‖₁ per scan (not trained) | measured k-space | no |
+
 ### 4.5 Baselines
 - **Zero-filled:** |A^H y| (coil-combined inverse FFT).
 - **CS-SENSE** [12]: min_x 0.5||A x - y||^2 + lambda ||Psi x||_1 with Psi a 3-level orthonormal Haar wavelet, 100 FISTA iterations [14] with cycle spinning to reduce blocking. lambda was tuned on the 8 validation volumes: 1e-3 at R=4, 3e-3 at R=8 (grid 1e-4 to 3e-2).

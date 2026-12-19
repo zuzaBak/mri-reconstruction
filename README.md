@@ -33,6 +33,21 @@ So we ask a controlled question: **if the network is held fixed and only the sup
 
 The shared backbone is a MoDL-style unrolled network: 8 unrolls of a learned CNN prior plus a conjugate-gradient data-consistency step that always respects the measured k-space, with fixed ESPIRiT coil sensitivity maps. 113k parameters.
 
+### Loss function used in each setup
+
+All learned methods share the same network; only the loss (and what the network is allowed to see) changes. Here $\hat x$ is the network output, $x_{ref}$ the fully sampled image, $y$ the measured k-space, $A$ the forward operator (mask, Fourier transform, coil maps), $\Omega$ the acquired samples, $\Theta$ the samples shown to the network and $\Lambda$ the held-out samples scored by the loss.
+
+| Method | Training loss | Computed on | Reference image needed? | Model selection / stopping |
+|---|---|---|---|---|
+| Zero-filled | none (inverse FFT) | n/a | no | n/a |
+| CS-SENSE | $\min_x \tfrac12\lVert Ax-y\rVert_2^2 + \lambda\lVert\Psi x\rVert_1$, solved per scan (not trained) | measured k-space, wavelet coefficients | no | $\lambda$ tuned on 8 validation volumes (1e-3 at 4x, 3e-3 at 8x) |
+| **Supervised** | $\lVert\,\lvert\hat x\rvert-x_{ref}\rVert_1 + \big(1-\mathrm{SSIM}(\lvert\hat x\rvert,x_{ref})\big)$ | magnitude images, SSIM window 7 | **yes** | same loss on the validation set (with references) |
+| **SSDU** | $\dfrac{\lVert A\hat x-y\rVert_{2}}{\lVert y\rVert_{2}}+\dfrac{\lVert A\hat x-y\rVert_{1}}{\lVert y\rVert_{1}}$, both restricted to $\Lambda$; network sees $\Theta$ only (60/40 split of $\Omega$, redrawn every step) | held-out measured k-space samples | no | same k-space loss on the validation set with fixed random splits |
+| SSDU, multi-mask (4) | the SSDU loss averaged over 4 independent $\Theta/\Lambda$ splits per slice | held-out measured k-space samples | no | as SSDU |
+| **Zero-shot** | the SSDU k-space loss, averaged over $K=10$ splits $(\Theta_k,\Lambda_k)$ of one scan's samples; a fresh network is fitted to that scan | held-out measured k-space samples of that scan | no | early stopping on the same loss over a separate 20% validation set $\Gamma$ of the scan (patience 20, at most 100 epochs) |
+
+Training settings: supervised and SSDU use Adam, learning rate 3e-4, 30 epochs, one slice per step; zero-shot uses Adam, learning rate 1e-3. The k-space loss uses non-squared norms, each normalised by the norm of the measured data on the same samples, as in SSDU. Code: [`mrrecon/losses.py`](mrrecon/losses.py), [`mrrecon/selfsup.py`](mrrecon/selfsup.py).
+
 <p align="center"><img src="presentation/out_dark/readme/g11_unrolled_iterations_t2_R8.gif" width="880" alt="Inside the unrolled network, iteration by iteration"></p>
 <p align="center"><img src="presentation/out_dark/readme/g4_ssdu_split.gif" width="880" alt="SSDU splitting acquired lines into input and held-out sets"></p>
 <p align="center"><sub>Top: the image sharpening iteration by iteration inside the unrolled network. Bottom: SSDU hides part of the acquired lines (orange) and scores the prediction there.</sub></p>
