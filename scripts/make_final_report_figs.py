@@ -18,7 +18,7 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["Liberation Serif", 
 def TH(l, d): return d if DARK else l
 COL = {"zero-filled": "#8a8a8a", "CS": "#CC9900", "SSDU": "#56B4E9", "zero-shot": "#009E73", "supervised": "#D55E00"}   # Okabe-Ito based
 def save(fig, name):
-    fig.savefig(f"{OUT}/{FIGD}/{name}.png", dpi=300, bbox_inches="tight"); fig.savefig(f"{OUT}/{FIGD}/{name}.pdf", bbox_inches="tight"); plt.close(fig); print("wrote", name)
+    fig.savefig(f"{OUT}/{FIGD}/{name}.png", dpi=300, bbox_inches="tight", pad_inches=0.03); fig.savefig(f"{OUT}/{FIGD}/{name}.pdf", bbox_inches="tight", pad_inches=0.03); plt.close(fig); print("wrote", name)
 
 # ------------------------------------------------------------------ results loading (same sources as make_final_assets.py)
 SRC = {"In-dist": ["results/v2/mid_R4.csv", "results/v2/mid_R8.csv", "results/v3/zs_id.csv", "results/v3/mm_id.csv"],

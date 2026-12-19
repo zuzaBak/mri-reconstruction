@@ -5,11 +5,8 @@ Zero-shot, self-supervised and supervised physics-driven deep learning compared 
 
 *Zuzanna Bak, ECE-GY 6123 Image and Video Processing, NYU Tandon, Fall 2026. Mentor: Haoyang Pei (NYU Grossman, Center for Biomedical Imaging).*
 
-<p align="center">
-  <img src="presentation/out_dark/g10_flicker_t2_R8.gif" width="330" alt="Flicker between the fully sampled image and each reconstruction at 8x acceleration">
-  <img src="presentation/out_dark/g12_zeroshot_fitting_t2_R8.gif" width="560" alt="A fresh network learning to reconstruct a single scan (zero-shot)">
-</p>
-<p align="center"><sub>Left: flicker between the fully sampled truth and each method (zero-filled, CS, SSDU, zero-shot, supervised) at 8x. Right: zero-shot learning, a brand-new network fitting one scan's own measurements.</sub></p>
+<p align="center"><img src="presentation/out_dark/readme/g12_zeroshot_fitting_t2_R8.gif" width="880" alt="A fresh network learning to reconstruct a single scan (zero-shot)"></p>
+<p align="center"><sub>Zero-shot learning: a brand-new network fitting one scan's own measurements (left to right: reconstruction improving over epochs, with its loss curve).</sub></p>
 
 ---
 
@@ -19,15 +16,13 @@ An MRI scanner measures **k-space** (spatial frequencies), not pixels. To scan f
 
 So we ask a controlled question: **if the network is held fixed and only the supervision changes, how much accuracy is lost as supervision is removed, and does the ranking survive a change of contrast or sampling mask?**
 
-<p align="center">
-  <img src="presentation/out_dark/g1_kspace_scan.gif" width="420" alt="k-space being acquired line by line while the image forms">
-  <img src="presentation/out_dark/g2_aliasing_vs_R.gif" width="420" alt="Aliasing gets worse as the acceleration factor R grows">
-</p>
-<p align="center"><sub>Left: k-space acquired line by line (real multi-coil data). Right: the zero-filled image gets worse as acceleration R grows.</sub></p>
+<p align="center"><img src="presentation/out_dark/readme/g1_kspace_scan.gif" width="880" alt="k-space being acquired line by line while the image forms"></p>
+<p align="center"><img src="presentation/out_dark/readme/g2_aliasing_vs_R.gif" width="880" alt="Aliasing gets worse as the acceleration factor R grows"></p>
+<p align="center"><sub>Top: k-space acquired line by line while the image forms (real multi-coil data). Bottom: the zero-filled image gets worse as acceleration R grows.</sub></p>
 
 ### One network, three ways to train it
 
-<p align="center"><img src="report/final/figs_dark/fig1_overview.png" width="900" alt="Method overview"></p>
+<p align="center"><img src="report/final/figs_dark/fig1_overview.png" width="880" alt="Method overview"></p>
 
 | Rung | Supervision it needs | Idea |
 |---|---|---|
@@ -38,11 +33,9 @@ So we ask a controlled question: **if the network is held fixed and only the sup
 
 The shared backbone is a MoDL-style unrolled network: 8 unrolls of a learned CNN prior plus a conjugate-gradient data-consistency step that always respects the measured k-space, with fixed ESPIRiT coil sensitivity maps. 113k parameters.
 
-<p align="center">
-  <img src="presentation/out_dark/g11_unrolled_iterations_t2_R8.gif" width="420" alt="Inside the unrolled network, iteration by iteration">
-  <img src="presentation/out_dark/g4_ssdu_split.gif" width="420" alt="SSDU splitting acquired lines into input and held-out sets">
-</p>
-<p align="center"><sub>Left: the image sharpening iteration by iteration inside the unrolled network. Right: SSDU hides part of the acquired lines (orange) and scores the prediction there.</sub></p>
+<p align="center"><img src="presentation/out_dark/readme/g11_unrolled_iterations_t2_R8.gif" width="880" alt="Inside the unrolled network, iteration by iteration"></p>
+<p align="center"><img src="presentation/out_dark/readme/g4_ssdu_split.gif" width="880" alt="SSDU splitting acquired lines into input and held-out sets"></p>
+<p align="center"><sub>Top: the image sharpening iteration by iteration inside the unrolled network. Bottom: SSDU hides part of the acquired lines (orange) and scores the prediction there.</sub></p>
 
 ---
 
@@ -50,7 +43,7 @@ The shared backbone is a MoDL-style unrolled network: 8 unrolls of a learned CNN
 
 Test setup: 6 held-out volumes per condition, **8 conditions** = {same contrast, held-out contrast AXFLAIR, unseen random mask, unseen Gaussian mask} x {4x, 8x}. The AXFLAIR volumes were never used for training or validation.
 
-<p align="center"><img src="report/final/figs_dark/fig3_psnr_matrix.png" width="900" alt="PSNR across all conditions"></p>
+<p align="center"><img src="report/final/figs_dark/fig3_psnr_matrix.png" width="880" alt="PSNR across all conditions"></p>
 
 PSNR in dB, mean over 6 volumes (full table with standard deviations in [`report/final/tables/table_psnr.md`](report/final/tables/table_psnr.md)):
 
@@ -73,17 +66,20 @@ PSNR in dB, mean over 6 volumes (full table with standard deviations in [`report
 5. The price of zero-shot is time: about **70 s per volume**, against 0.19 s for a trained network and 1.06 s for CS (timed on one GPU, in-distribution).
 
 <p align="center">
-  <img src="report/final/figs_dark/fig4_accuracy_vs_time.png" width="430" alt="Accuracy against reconstruction time">
-  <img src="report/final/figs_dark/fig5_supervision_gap.png" width="430" alt="Gap between supervised and the other methods">
+  <img src="report/final/figs_dark/fig4_accuracy_vs_time.png" width="435" alt="Accuracy against reconstruction time">
+  <img src="report/final/figs_dark/fig5_supervision_gap.png" width="435" alt="Gap between supervised and the other methods">
 </p>
 
 ### Reconstructions with zoomed error maps (8x)
 
-<p align="center"><img src="report/final/figs_dark/fig2_recon_R8.png" width="800" alt="Reconstructions, error maps and zoomed error maps for AXT2 and AXFLAIR"></p>
+<p align="center"><img src="presentation/out_dark/readme/g10_flicker_t2_R8.gif" width="560" alt="Flicker between the fully sampled image and each reconstruction at 8x"></p>
+<p align="center"><sub>Flicker between the fully sampled truth and each method (zero-filled, CS, SSDU, zero-shot, supervised) at 8x acceleration.</sub></p>
+
+<p align="center"><img src="report/final/figs_dark/fig2_recon_R8.png" width="880" alt="Reconstructions, error maps and zoomed error maps for AXT2 and AXFLAIR"></p>
 <p align="center"><sub>Top block: a slice from the training contrast. Bottom block: AXFLAIR, a contrast never seen in training. Green box = automatically chosen region of largest mean error, zoomed in the bottom row of each block.</sub></p>
 
 <p align="center">
-  <img src="presentation/out_dark/g9_slices_t2_R8.gif" width="800" alt="Scrolling through all slices of a test volume at 8x">
+  <img src="presentation/out_dark/readme/g9_slices_t2_R8.gif" width="880" alt="Scrolling through all slices of a test volume at 8x">
 </p>
 <p align="center"><sub>Scrolling through every slice of a test volume at 8x (per-slice dB shown).</sub></p>
 
