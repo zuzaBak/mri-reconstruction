@@ -81,7 +81,7 @@ Let Omega be the set of acquired k-space samples of a scan.
 | Supervised | L1 + (1 − SSIM) between \|x_hat\| and the fully sampled image (SSIM window 7) | magnitude images | yes |
 | SSDU | ‖A x_hat − y‖₂/‖y‖₂ + ‖A x_hat − y‖₁/‖y‖₁ restricted to Lambda (non-squared norms) | held-out measured k-space | no |
 | SSDU multi-mask | the SSDU loss averaged over 4 splits | held-out measured k-space | no |
-| Zero-shot | the SSDU loss averaged over K = 10 splits of one scan; early stop on the same loss over Gamma | held-out measured k-space of that scan | no |
+| Zero-shot | the same normalised L2 + L1 k-space loss as SSDU, averaged over K = 10 splits of one scan; early stop on the same loss over Gamma | held-out measured k-space of that scan | no |
 | CS | 0.5‖A x − y‖² + lambda‖Psi x‖₁ per scan (not trained) | measured k-space | no |
 
 ### 4.5 Baselines
