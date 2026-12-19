@@ -188,7 +188,7 @@ Draft: "In a controlled comparison on a single backbone, removing supervision co
 ---
 
 ## 8. Repository / code availability
-Add one sentence at the end of Section 5 (the course asks for a depository link): "Code, trained checkpoints (113k-parameter models), result CSVs and figure scripts are available at **[REPOSITORY URL TO BE ADDED BY THE AUTHOR]**." **No URL exists yet; leave the placeholder and tell the author to fill it in. Do not invent a link.** Project folder (local): `/home/zab2006/MR Image Reconstruction/` (`mrrecon/` library, `train.py`, `evaluate.py`, `scripts/`, `results/v2`, `results/v3`, `report/final/`). Reproduce the figures with `source scripts/common.sh; $PY scripts/make_final_report_figs.py` (CPU, about 1 minute). Dataset: fastMRI brain, obtained through the NYU data request [2]; it is not redistributable, so say so.
+Add one sentence at the end of Section 5 (the course asks for a depository link): "Code, trained checkpoints (113k-parameter models), result CSVs and figure scripts are available at https://github.com/zuzaBak/mri-reconstruction." The repository is public at that URL. Project folder (local): `/home/zab2006/MR Image Reconstruction/` (`mrrecon/` library, `train.py`, `evaluate.py`, `scripts/`, `results/v2`, `results/v3`, `report/final/`). Reproduce the figures with `source scripts/common.sh; $PY scripts/make_final_report_figs.py` (CPU, about 1 minute). Dataset: fastMRI brain, obtained through the NYU data request [2]; it is not redistributable, so say so.
 
 ---
 
