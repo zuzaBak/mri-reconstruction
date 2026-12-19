@@ -4,7 +4,6 @@ __pycache__/
 .pytest_cache/
 # fastMRI-derived arrays (dataset is not redistributable) and bulky slide assets
 presentation/data/
-presentation/out_dark/
 presentation/*.bak*
 *.bak_*
 # resumable training states (best.pt is kept: ~0.5 MB each)
