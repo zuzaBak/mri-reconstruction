@@ -1,6 +1,6 @@
 # Talk script (6:25 planned + ~3 min Q&A)
 
-Keys in deck.html: ←/→ slides, N notes, T timer, R reset timer. Rehearse at 7:00.
+Keys in the deck: ←/→ slides, N notes, T timer, R reset timer. Rehearse at 7:00.
 
 ## 1. Faster MRI Without Reference Images: How Much Supervision Do We Really Need?  (15 s)
 Hi, I'm Zuzanna. My project is about making MRI scans faster by reconstructing images from less data, and asking how little supervision a deep-learning reconstruction really needs.

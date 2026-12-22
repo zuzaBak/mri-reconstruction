@@ -9,7 +9,11 @@ presentation/*.bak*
 # resumable training states (best.pt is kept: ~0.5 MB each)
 runs/**/last.pt
 # superseded logs / raw data
-PROGRESS.md.before_*
 *.npz
 *.h5
 *.tar.xz
+# white-background figure variants (regenerate with the figure scripts; the black versions are kept)
+presentation/out/
+presentation/deck.html
+report/final/figs/
+report/figs/

@@ -116,10 +116,10 @@ PSNR in dB, mean over 6 volumes (full table with standard deviations in [`report
 | `scripts/` | Slurm drivers for every experiment and `make_final_report_figs.py` (all final figures and tables) |
 | `results/` | per-volume result CSVs (`v2/` same contrast, `v3/` shift, masks, zero-shot, timing, scaled backbone, seeds) |
 | `runs/*/best.pt`, `log.json` | trained checkpoints (about 0.5 MB each) and training logs |
-| `report/` | proposal, midterm and final report sources, figures, tables |
-| `presentation/` | talk script, slide builders; GIFs and figures in `presentation/out/` (white) and `presentation/out_dark/` (black, used in this README) |
+| `report/` | final figures (`final/figs_dark/`), result tables, reference list |
+| `*.pdf` | project proposal and midterm report |
+| `presentation/` | slides (`deck_dark.html`, open in a browser), talk script, slide builders; figures and GIFs in `presentation/out_dark/` |
 | `tests/` | unit tests and an end-to-end test on synthetic data |
-| `PROGRESS.md`, `PROJECT_SUMMARY_FOR_LLMS.md` | detailed project log and summary |
 
 ## Reproduce
 
@@ -137,4 +137,7 @@ python evaluate.py --methods zf cs ckpt:runs/ssdu_R8/best.pt zs --R 8 --split te
 **Data.** fastMRI brain multi-coil data (<https://fastmri.med.nyu.edu/>) is not included and cannot be redistributed; request it from NYU. The qualitative figure scripts additionally need arrays dumped from that data, which are not in the repo, so the figures are provided as images.
 
 ## References
-Key papers: Hammernik et al., *Physics-driven deep learning for computational MRI* (IEEE SPM 2023); Aggarwal et al., *MoDL* (IEEE TMI 2019); Yaman et al., *Self-supervised learning of physics-guided reconstruction neural networks without fully sampled reference data* (MRM 2020); Yaman et al., *Zero-shot self-supervised learning for MRI reconstruction* (2021); Uecker et al., *ESPIRiT* (MRM 2014); Lustig et al., *Sparse MRI* (MRM 2007); Zbontar et al., *fastMRI* (2018); Wang et al., *Benchmarking self-supervised learning methods for accelerated MRI reconstruction* (2025). The full IEEE-style list is in [`report/final/FINAL_REPORT_SOURCE.md`](report/final/FINAL_REPORT_SOURCE.md).
+Key papers: Hammernik et al., *Physics-driven deep learning for computational MRI* (IEEE SPM 2023); Aggarwal et al., *MoDL* (IEEE TMI 2019); Yaman et al., *Self-supervised learning of physics-guided reconstruction neural networks without fully sampled reference data* (MRM 2020); Yaman et al., *Zero-shot self-supervised learning for MRI reconstruction* (2021); Uecker et al., *ESPIRiT* (MRM 2014); Lustig et al., *Sparse MRI* (MRM 2007); Zbontar et al., *fastMRI* (2018); Wang et al., *Benchmarking self-supervised learning methods for accelerated MRI reconstruction* (2025). The full IEEE-style list is in [`report/REFERENCES.md`](report/REFERENCES.md).
+
+## Acknowledgment
+LLM assistance was used for code development support, figure scripting and polishing of the text; all experiments were run and checked by the author.

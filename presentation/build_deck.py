@@ -1,7 +1,7 @@
 """Build presentation/deck.html (keyboard-driven slides, notes, 7:00 timer) and presentation/TALK_SCRIPT.md from one slide list.
 python3 presentation/build_deck.py     then open presentation/deck.html in a browser (F11 for full screen).
 Keys: → / space next, ← back, N speaker notes, T timer, G jump to slide number prompt is not needed (use ←/→).
-Numbers below come from results/v2 + results/v3 (see PROGRESS.md); update the NUMBERS block if re-run.
+Numbers below come from results/v2 + results/v3; update the NUMBERS block if re-run.
 """
 import html, os
 DARK = os.environ.get("DARK") == "1"            # DARK=1 python3 presentation/build_deck.py -> presentation/deck_dark.html (black slides, images from out_dark/)
@@ -87,7 +87,7 @@ def build():
     stepify = lambda b: b.replace('<li>', '<li class="st">')
     secs = "".join(f'<div class="slide" data-sec="{s}" data-notes="{html.escape(n, quote=True)}"><h1>{t}</h1>{stepify(b) if k < len(S) else b}</div>' for k, (t, b, s, n) in enumerate(allsl))
     open("presentation/deck_dark.html" if DARK else "presentation/deck.html", "w").write(f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>MRI reconstruction talk</title><style>{CSS}{DARKCSS if DARK else ""}</style></head><body><div id='stage'>{secs}<div id='num'></div></div><div id='notes'></div><div id='timer'></div><script>const stage=document.getElementById('stage'),notes=document.getElementById('notes'),timer=document.getElementById('timer'),num=document.getElementById('num');{JS}</script></body></html>")
-    tot = sum(s for _, _, s, _ in S); lines = [f"# Talk script ({tot // 60}:{tot % 60:02d} planned + ~3 min Q&A)\n", "Keys in deck.html: ←/→ slides, N notes, T timer, R reset timer. Rehearse at 7:00.\n"]
+    tot = sum(s for _, _, s, _ in S); lines = [f"# Talk script ({tot // 60}:{tot % 60:02d} planned + ~3 min Q&A)\n", "Keys in the deck: ←/→ slides, N notes, T timer, R reset timer. Rehearse at 7:00.\n"]
     for k, (t, _, s, n) in enumerate(S, 1): lines.append(f"## {k}. {t}  ({s} s)\n{n}\n")
     lines.append("## Backup slides (not presented)\n" + "\n".join(f"- {t}" for t, *_ in BACKUP) + "\n")
     if DARK: print("dark deck written (TALK_SCRIPT.md untouched)", len(S), "+", len(BACKUP)); return
